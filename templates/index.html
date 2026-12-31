@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ParkSense KLCC</title>
+  <meta name="description" content="Live parking map demo and free space forecast for KLCC">
+  <meta name="theme-color" content="#23282c">
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="icon" href="/static/icon-192.png">
+  <link rel="apple-touch-icon" href="/static/icon-192.png">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>ParkSense</h1>
+        <p>KLCC parking forecast and live map demo</p>
+      </div>
+      <p id="clock"><strong id="clock-time"></strong><span id="clock-date"></span></p>
+    </header>
+
+    <nav aria-label="Views">
+      <a href="#live">Live map</a>
+      <a href="#forecast">Forecast</a>
+    </nav>
+
+    <div id="live-view" class="view">
+      <p id="demo-note" hidden><strong>Demo.</strong> This layout and its cars are simulated. We have no
+        live data for individual spaces at KLCC.</p>
+
+      <p id="live-status">Connecting</p>
+
+      <ul id="totals" aria-label="Spaces now">
+        <li class="free"><strong id="n-free">-</strong> Available</li>
+        <li class="occupied"><strong id="n-occupied">-</strong> Occupied</li>
+        <li class="reserved"><strong id="n-reserved">-</strong> Reserved</li>
+      </ul>
+
+      <div id="levels" role="group" aria-label="Level"></div>
+      <button type="button" id="find">Find a free space near the lift</button>
+      <div id="map"></div>
+
+      <section id="picked" hidden>
+        <div role="status">
+          <h2 id="picked-title"></h2>
+          <p id="picked-place"></p>
+          <p id="picked-error"></p>
+        </div>
+        <div id="picked-actions"></div>
+        <button type="button" id="picked-close" aria-label="Close space details">&times;</button>
+      </section>
+    </div>
+
+    <div id="forecast-view" class="view" hidden>
+    <form id="form">
+      <label>Date
+        <input type="date" id="date" min="{{ first }}" max="{{ last }}" required>
+      </label>
+      <label>Arrival time
+        <select id="hour">
+          {% for value, text in times %}<option value="{{ value }}">{{ text }}</option>{% endfor %}
+        </select>
+      </label>
+    </form>
+
+    <p id="error" role="alert" hidden></p>
+
+    <div id="result" hidden>
+      <section class="sign" aria-live="polite">
+        <p id="when"></p>
+        <p class="count"><span id="free"></span> <span class="unit">spaces free</span></p>
+        <p id="level"></p>
+      </section>
+
+      <p id="best"></p>
+
+      <section>
+        <h2>How full it gets that day</h2>
+        <div id="chart" role="group" aria-label="Forecast for each hour. Choose a bar to see that time."></div>
+        <ul class="key">
+          <li class="quiet">Quiet</li><li class="moderate">Moderate</li><li class="nearly-full">Nearly full</li>
+        </ul>
+      </section>
+    </div>
+
+    <footer>
+      <p><strong>Student prototype, not live data.</strong> Forecasts are based on KLCC parking records
+        from 2016 to 2017, and conditions today may be different.<span id="accuracy"></span></p>
+    </footer>
+    </div>
+  </main>
+  <script src="/static/app.js"></script>
+  <script src="/static/live.js"></script>
+</body>
+</html>

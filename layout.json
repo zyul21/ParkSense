@@ -1,0 +1,8 @@
+{
+  "note": "Sample layout for the demo, not KLCC's real floor plan. Edit it to match a real car park, then restart the app.",
+  "spaces_per_row": 10,
+  "levels": [
+    {"id": "B1", "zones": ["A", "B", "C"], "lift_zone": "B"},
+    {"id": "B2", "zones": ["D", "E", "F"], "lift_zone": "E"}
+  ]
+}

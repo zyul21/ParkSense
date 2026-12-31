@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+.venv/
+
+# Dataset (download from Kaggle, see README)
+parking-klcc-2016-2017.txt
+klcc_clean.csv
+
+# Generated when the code runs
+parksense_klcc.joblib
+parking_demo.db
